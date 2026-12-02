@@ -72,3 +72,9 @@ must detect and insert above current priority — never hardcode priority values
 
 - `github` → git@github.com:mcps976/mullvad-multisubnet-router.git (public remote)
 - `origin` → a private self-hosted mirror (not reachable externally)
+- **Never push `main` to `github`.** The public history was squashed and shares no ancestry with `main`;
+  a forced push would publish the private history. Publish a fresh commit on top of it instead:
+  `git fetch github`, then
+  `new=$(git commit-tree "$(git rev-parse HEAD^{tree})" -p github/main -m "describe the change")`,
+  then `git push github "$new":refs/heads/main`. Match the signing of the existing public commits
+  (`git commit-tree -S` if they are signed). Run the public-exposure audit afterwards (see `~/Git/README.md`).
